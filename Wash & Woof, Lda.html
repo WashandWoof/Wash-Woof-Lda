@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wash &amp; Woof, Lda</title>
+<meta name="claude:search" content="Site demonstrativo da Wash &amp; Woof, um posto em Aveiro que junta lavagem automóvel, banho de cães e café de espera. Tem apresentação dos serviços, preços, menu do café e uma agenda de marcações interativa, com escolha de serviço, dia e hora. Visual azul e verde-água, simpático. Parecido com o site de um pet shop ou de uma lavagem auto.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;700&amp;display=swap">
+<style>
+:root{--bg:#f4fafb;--card:#ffffff;--fg:#12355b;--muted:#4a6178;--accent:#0f7c8a;--accent2:#1aa6b7;--line:#d3e5e9;--btnfg:#ffffff;--busy:#e6ecef;--busyfg:#8a99a6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1b2a;--card:#14283b;--fg:#e8f3f6;--muted:#9fb6c4;--accent:#3cc3d3;--accent2:#6ad6e2;--line:#254258;--btnfg:#0d1b2a;--busy:#1b3246;--busyfg:#6f879a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1b2a;--card:#14283b;--fg:#e8f3f6;--muted:#9fb6c4;--accent:#3cc3d3;--accent2:#6ad6e2;--line:#254258;--btnfg:#0d1b2a;--busy:#1b3246;--busyfg:#6f879a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Fredoka,"Segoe UI",system-ui,sans-serif;line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;max-width:1040px;margin:0 auto;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:26px;text-decoration:none}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:18px;font-size:16px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--accent)}
+.btn{display:inline-block;background:var(--accent);color:var(--btnfg);border:0;border-radius:999px;padding:12px 26px;font:500 17px Fredoka,sans-serif;cursor:pointer;text-decoration:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:36px 20px 24px;max-width:1040px;margin:0 auto}
+.hero h1{font-size:clamp(34px,6vw,56px);line-height:1.05;margin:0 0 14px}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--muted);font-size:19px;margin:0 0 22px}
+.hero svg{width:100%;height:auto}
+section{padding:36px 0}
+h2{font-size:32px;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.card h3{margin:0 0 6px;font-size:22px}
+.price{color:var(--accent);font-weight:700;font-size:22px}
+.card p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 40px}
+.menu div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:6px 0}
+.book{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px}
+.step{font-weight:700;margin:18px 0 8px;font-size:18px}
+.step:first-child{margin-top:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{background:var(--bg);color:var(--fg);border:2px solid var(--line);border-radius:14px;padding:9px 14px;font:400 15px Fredoka,sans-serif;cursor:pointer;text-align:left}
+.opt small{display:block;color:var(--muted);font-size:13px}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--btnfg)}
+.opt[aria-pressed="true"] small{color:var(--btnfg)}
+.opt:disabled{background:var(--busy);color:var(--busyfg);text-decoration:line-through;cursor:not-allowed;border-color:transparent}
+.days .opt{text-align:center;min-width:64px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:6px}
+input{width:100%;padding:11px 13px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--fg);font:400 16px Fredoka,sans-serif}
+.sum{margin-top:18px;padding:14px 16px;border-radius:16px;background:var(--bg);border:1px dashed var(--accent);color:var(--muted);min-height:52px}
+.ok{background:var(--accent);color:var(--btnfg);padding:16px 18px;border-radius:16px;margin-top:16px;font-weight:500}
+.demo{font-size:13px;color:var(--muted);margin-top:10px}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:26px 0;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.hero svg{max-width:280px;margin:0 auto}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="#inicio" aria-label="Wash &amp; Woof">
+<svg width="40" height="40" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 8C100 8 36 82 36 128a64 64 0 0 0 128 0C164 82 100 8 100 8Z" fill="currentColor"/><g fill="var(--bg)"><path d="M100 122c-17 0-33 24-30 37 3 12 19 5 30 5s27 7 30-5c3-13-13-37-30-37Z"/><ellipse cx="66" cy="118" rx="10" ry="13" transform="rotate(-25 66 118)"/><ellipse cx="87" cy="98" rx="10" ry="14" transform="rotate(-8 87 98)"/><ellipse cx="113" cy="98" rx="10" ry="14" transform="rotate(8 113 98)"/><ellipse cx="134" cy="118" rx="10" ry="13" transform="rotate(25 134 118)"/></g></svg>
+Wash <span>&amp;</span> Woof</a>
+<nav><a href="#servicos">Serviços</a><a href="#cafe">Café</a><a href="#agenda">Agenda</a><a href="#contactos">Contactos</a></nav>
+<a class="btn" href="#agenda">Marcar</a>
+</header>
+
+<main id="inicio">
+<div class="hero">
+<div>
+<h1>Uma paragem,<br>tudo <span>a brilhar.</span></h1>
+<p>Lavagem do carro, banho do cão e um café enquanto espera. Marque online e esqueça as filas.</p>
+<a class="btn" href="#agenda">Agendar a minha visita</a>
+</div>
+<svg viewBox="0 0 320 260" role="img" aria-label="Carro, cão e café"><rect x="10" y="150" width="300" height="90" rx="30" fill="var(--line)"/><path d="M30 170c0-14 6-22 18-24l24-26c4-4 8-6 14-6h46c6 0 11 2 15 6l20 24c12 2 20 10 20 26v10H30Z" fill="var(--fg)"/><circle cx="76" cy="190" r="16" fill="var(--accent)" stroke="var(--bg)" stroke-width="5"/><circle cx="152" cy="190" r="16" fill="var(--accent)" stroke="var(--bg)" stroke-width="5"/><circle cx="250" cy="150" r="34" fill="#c98f52"/><ellipse cx="232" cy="130" rx="10" ry="18" fill="#8a5a2b"/><circle cx="242" cy="148" r="4" fill="#12355b"/><circle cx="262" cy="148" r="4" fill="#12355b"/><ellipse cx="253" cy="160" rx="7" ry="5" fill="#12355b"/><g fill="none" stroke="var(--accent2)" stroke-width="5"><circle cx="200" cy="60" r="14"/><circle cx="232" cy="38" r="8"/><circle cx="70" cy="70" r="10"/><circle cx="270" cy="84" r="12"/></g></svg>
+</div>
+
+<div class="wrap">
+<section id="servicos">
+<h2>Os nossos serviços</h2>
+<p class="sub">Preços sem IVA. Feito pela nossa equipa, com cuidado.</p>
+<div class="grid">
+<div class="card"><h3>Lavagem exterior</h3><div class="price">20 €</div><p>Alta pressão com água quente e secagem final.</p></div>
+<div class="card"><h3>Lavagem completa</h3><div class="price">50 €</div><p>Exterior e interior: aspiração, painel, vidros e estofos.</p></div>
+<div class="card"><h3>Banho canino P/M</h3><div class="price">22 €</div><p>Cães de porte pequeno e médio. Banho, secagem e escovagem.</p></div>
+<div class="card"><h3>Banho canino grande</h3><div class="price">35 €</div><p>Banheira com elevador, para o conforto do seu amigo.</p></div>
+</div>
+<p class="sub" style="margin-top:16px">Na loja encontra ainda produtos para o carro e para o seu animal.</p>
+</section>
+
+<section id="cafe">
+<h2>Café de espera</h2>
+<p class="sub">Enquanto tratamos de tudo, relaxe.</p>
+<div class="card"><div class="menu">
+<div><span>Café / água</span><b>1,20 €</b></div><div><span>Refrigerantes</span><b>2,30 €</b></div>
+<div><span>Torrada</span><b>2,50 €</b></div><div><span>Tosta mista</span><b>2,50 €</b></div>
+<div><span>Menu “Espera” (bolo + bebida)</span><b>3,00 €</b></div>
+</div></div>
+</section>
+
+<section id="agenda">
+<h2>Agenda a tua visita</h2>
+<p class="sub">Escolha o serviço, o dia e a hora. Confirmamos a marcação rapidamente.</p>
+<div class="book">
+<div class="step">1. Serviço</div><div class="opts" id="svc"></div>
+<div class="step">2. Dia</div><div class="opts days" id="days"></div>
+<div class="step">3. Hora</div><div class="opts" id="hours"></div>
+<div class="step">4. Os seus dados</div>
+<div class="form"><input id="nome" placeholder="Nome" autocomplete="name"><input id="tel" placeholder="Telefone" autocomplete="tel"><input id="mail" placeholder="Email" autocomplete="email"><input id="obs" placeholder="Matrícula ou porte do cão"></div>
+<div class="sum" id="sum">Escolha um serviço, um dia e uma hora.</div>
+<p style="margin:16px 0 0"><button class="btn" id="go" disabled>Confirmar marcação</button></p>
+<div id="res" role="status"></div>
+<p class="demo">Site demonstrativo: as marcações não são guardadas nem enviadas.</p>
+</div>
+</section>
+</div>
+</main>
+
+<footer id="contactos"><div class="wrap">
+<div><b>Wash &amp; Woof, Lda</b><br>Aveiro · [morada a definir]<br>[telefone] · [email]</div>
+<div>Segunda a sábado: 9h às 18h<br>Domingo: fechado<br>Marcação online ou sem marcação (sujeito a espera)</div>
+</div></footer>
+
+<script>
+var S=[{id:"ext",n:"Lavagem exterior",p:20,d:"30 min"},{id:"comp",n:"Lavagem completa",p:50,d:"90 min"},{id:"bpm",n:"Banho canino P/M",p:22,d:"60 min"},{id:"bg",n:"Banho canino grande",p:35,d:"90 min"}];
+var H=["09:00","10:00","11:00","12:00","14:00","15:00","16:00","17:00"];
+var st={s:null,d:null,h:null};
+var wd=["dom","seg","ter","qua","qui","sex","sáb"],ms=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+function el(id){return document.getElementById(id)}
+function mk(parent,html,fn,pressed,dis){var b=document.createElement("button");b.className="opt";b.type="button";b.innerHTML=html;b.setAttribute("aria-pressed",pressed?"true":"false");b.disabled=!!dis;b.onclick=fn;parent.appendChild(b)}
+function busy(d,h){var k=d+h+(st.s||""),x=0;for(var i=0;i<k.length;i++)x=(x*31+k.charCodeAt(i))%97;return x%4===0}
+function days(){var out=[],t=new Date();for(var i=1;out.length<10;i++){var d=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i);if(d.getDay()!==0)out.push(d)}return out}
+var D=days();
+function key(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function label(d){return wd[d.getDay()]+" "+d.getDate()+" "+ms[d.getMonth()]}
+function draw(){
+ var a=el("svc");a.innerHTML="";S.forEach(function(s){mk(a,s.n+"<small>"+s.p+" € + IVA · "+s.d+"</small>",function(){st.s=s.id;st.h=null;draw()},st.s===s.id)});
+ var b=el("days");b.innerHTML="";D.forEach(function(d){var k=key(d);mk(b,label(d),function(){st.d=k;st.h=null;draw()},st.d===k)});
+ var c=el("hours");c.innerHTML="";
+ if(!st.s||!st.d){c.innerHTML="<span class=\"demo\">Escolha primeiro o serviço e o dia.</span>"}
+ else H.forEach(function(h){mk(c,h,function(){st.h=h;draw()},st.h===h,busy(st.d,h))});
+ var s=S.filter(function(x){return x.id===st.s})[0],d=D.filter(function(x){return key(x)===st.d})[0];
+ el("sum").textContent=(s&&d&&st.h)?s.n+" · "+label(d)+" às "+st.h+" · "+s.p+" € + IVA":"Escolha um serviço, um dia e uma hora.";
+ el("go").disabled=!(s&&d&&st.h);
+}
+el("go").onclick=function(){
+ var n=el("nome").value.trim()||"cliente";
+ el("res").innerHTML="";var r=document.createElement("div");r.className="ok";
+ r.textContent="Marcação registada (demonstração). Obrigado, "+n+"! "+el("sum").textContent+". Até breve!";
+ el("res").appendChild(r);
+};
+draw();
+</script>
+</body>
+</html>
