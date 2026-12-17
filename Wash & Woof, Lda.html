@@ -56,6 +56,9 @@ input{width:100%;padding:11px 13px;border-radius:12px;border:2px solid var(--lin
 .demo{font-size:13px;color:var(--muted);margin-top:10px}
 footer{border-top:1px solid var(--line);margin-top:30px;padding:26px 0;color:var(--muted);font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.qr{display:flex;align-items:center;gap:12px}
+.qr img{width:96px;height:96px;border:8px solid var(--card);border-radius:12px;background:#fff}
+.qr a{text-decoration:none;color:var(--accent);font-weight:700}
 @media(max-width:720px){.hero{grid-template-columns:1fr}.hero svg{max-width:280px;margin:0 auto}}
 </style>
 </head>
@@ -64,7 +67,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <a class="logo" href="#inicio" aria-label="Wash &amp; Woof">
 <svg width="40" height="40" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 8C100 8 36 82 36 128a64 64 0 0 0 128 0C164 82 100 8 100 8Z" fill="currentColor"/><g fill="var(--bg)"><path d="M100 122c-17 0-33 24-30 37 3 12 19 5 30 5s27 7 30-5c3-13-13-37-30-37Z"/><ellipse cx="66" cy="118" rx="10" ry="13" transform="rotate(-25 66 118)"/><ellipse cx="87" cy="98" rx="10" ry="14" transform="rotate(-8 87 98)"/><ellipse cx="113" cy="98" rx="10" ry="14" transform="rotate(8 113 98)"/><ellipse cx="134" cy="118" rx="10" ry="13" transform="rotate(25 134 118)"/></g></svg>
 Wash <span>&amp;</span> Woof</a>
-<nav><a href="#servicos">Serviços</a><a href="#cafe">Café</a><a href="#agenda">Agenda</a><a href="#contactos">Contactos</a></nav>
+<nav><a href="#servicos">Serviços</a><a href="#cafe">Café</a><a href="#agenda">Agenda</a><a href="#contactos">Contactos</a><a href="https://api.qrserver.com/v1/create-qr-code/?size=600x600&amp;data=https%3A%2F%2FSilwaa-bot.github.io%2FWash-Woof-Lda%2FWash%2520%2526%2520Woof%252C%2520Lda.html" target="_blank" rel="noopener">QR Code</a></nav>
 <a class="btn" href="#agenda">Marcar</a>
 </header>
 
@@ -122,6 +125,10 @@ Wash <span>&amp;</span> Woof</a>
 <footer id="contactos"><div class="wrap">
 <div><b>Wash &amp; Woof, Lda</b><br>Aveiro · [morada a definir]<br>[telefone] · [email]</div>
 <div>Segunda a sábado: 9h às 18h<br>Domingo: fechado<br>Marcação online ou sem marcação (sujeito a espera)</div>
+<div class="qr">
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=192x192&amp;data=https%3A%2F%2FSilwaa-bot.github.io%2FWash-Woof-Lda%2FWash%2520%2526%2520Woof%252C%2520Lda.html" alt="QR Code para abrir o site da Wash &amp; Woof" width="96" height="96">
+<a href="https://api.qrserver.com/v1/create-qr-code/?size=600x600&amp;data=https%3A%2F%2FSilwaa-bot.github.io%2FWash-Woof-Lda%2FWash%2520%2526%2520Woof%252C%2520Lda.html" target="_blank" rel="noopener">Abrir QR Code</a>
+</div>
 </div></footer>
 
 <script>
